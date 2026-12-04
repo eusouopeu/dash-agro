@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { ResponsiveContainer, LineChart, Line } from 'recharts'
 import type { AnnualIndicators, Empresa } from '../data'
-import { Balao, Cartao, GRAFICO, Info, Pilulas } from './padrao'
+import { Balao, Cartao, GRAFICO, Info, Pilulas, type Textura } from './padrao'
 
 /** Conteúdo de um popover de ajuda: fórmula e explicação do sentido do indicador. */
 export interface AjudaIndicador {
@@ -60,8 +60,8 @@ export function SeletorBaseCalculo({
   )
 }
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <Cartao className={className}>{children}</Cartao>
+export function Card({ children, className = '', textura }: { children: ReactNode; className?: string; textura?: Textura }) {
+  return <Cartao className={className} textura={textura}>{children}</Cartao>
 }
 
 /** Título de seção: número em roxo, título e subtítulo. */

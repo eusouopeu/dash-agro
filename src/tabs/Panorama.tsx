@@ -167,11 +167,11 @@ export function Panorama({
       <section>
         <TituloSecao titulo="As três empresas" descricao={`Porte e crescimento em ${ano}.`} />
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {empresas.map((empresa) => {
+          {empresas.map((empresa, i) => {
             const atual = indicadorPorAno(empresa, ano)
             const cresc = receitaCresc(empresa)
             return (
-              <Card key={empresa.id}>
+              <Card key={empresa.id} textura={i === 0 ? 'pontos-a' : undefined}>
                 <div className="p-6">
                   <p className="rotulo flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full" style={{ backgroundColor: empresa.cor }} aria-hidden="true" />
