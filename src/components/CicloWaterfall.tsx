@@ -91,8 +91,8 @@ export function CicloWaterfall({
           style={{ backgroundColor: empresa.cor }}
           aria-hidden="true"
         />
-        <span className="text-sm font-bold text-tinta">{empresa.nomeCurto}</span>
-        <span className="font-mono text-xs text-cinza">{empresa.subtitulo}</span>
+        <span className="text-apoio font-bold text-texto">{empresa.nomeCurto}</span>
+        <span className="text-apoio text-texto-sub">{empresa.subtitulo}</span>
       </figcaption>
 
       <svg
@@ -103,7 +103,7 @@ export function CicloWaterfall({
       >
         <defs>
           <pattern id={`${id}-hachura`} width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-            <rect width="6" height="6" fill="var(--color-carta)" />
+            <rect width="6" height="6" fill="var(--superficie)" />
             <line x1="0" y1="0" x2="0" y2="6" stroke={empresa.cor} strokeWidth="3" />
           </pattern>
         </defs>
@@ -111,15 +111,15 @@ export function CicloWaterfall({
         {/* Grade recessiva */}
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={PAD.left} y1={escala(t)} x2={W - PAD.right} y2={escala(t)} stroke="var(--color-linha)" strokeWidth="1" />
-            <text x={PAD.left - 8} y={escala(t) + 3.5} textAnchor="end" className="fill-cinza font-mono" fontSize="10">
+            <line x1={PAD.left} y1={escala(t)} x2={W - PAD.right} y2={escala(t)} stroke="var(--cinza-200)" strokeWidth="1" />
+            <text x={PAD.left - 8} y={escala(t) + 3.5} textAnchor="end" className="fill-texto-sub" fontSize="12">
               {t}
             </text>
           </g>
         ))}
 
         {/* Linha do zero — a referência que importa */}
-        <line x1={PAD.left} y1={y0} x2={W - PAD.right} y2={y0} stroke="var(--color-tinta)" strokeWidth="1.25" />
+        <line x1={PAD.left} y1={y0} x2={W - PAD.right} y2={y0} stroke="var(--texto)" strokeWidth="1.25" />
 
         {lista.map((p, idx) => {
           const cx = PAD.left + larguraPasso * idx + larguraPasso / 2
@@ -133,7 +133,7 @@ export function CicloWaterfall({
           const yRotulo = desce ? topo + altura + 13 : topo - 7
 
           const preenchimento =
-            p.tipo === 'total' ? 'var(--color-tinta)' : p.tipo === 'subtrai' ? `url(#${id}-hachura)` : empresa.cor
+            p.tipo === 'total' ? 'var(--selo)' : p.tipo === 'subtrai' ? `url(#${id}-hachura)` : empresa.cor
 
           return (
             <g key={p.rotulo}>
@@ -146,7 +146,7 @@ export function CicloWaterfall({
                   y1={yB}
                   x2={PAD.left + larguraPasso * (idx + 1) + larguraPasso / 2 - larguraBarra / 2}
                   y2={yB}
-                  stroke="var(--color-linha-forte)"
+                  stroke="var(--borda-forte)"
                   strokeWidth="1"
                   strokeDasharray="2 3"
                 />
@@ -163,7 +163,7 @@ export function CicloWaterfall({
                 strokeWidth={p.tipo === 'subtrai' ? 1.25 : 0}
               />
 
-              <text x={cx} y={yRotulo} textAnchor="middle" className="fill-tinta font-mono" fontSize="11" fontWeight="600">
+              <text x={cx} y={yRotulo} textAnchor="middle" className="fill-texto" fontSize="12" fontWeight="600">
                 {fmt(p.valor)}
               </text>
 
@@ -171,8 +171,8 @@ export function CicloWaterfall({
                 x={cx}
                 y={H - PAD.bottom + 17}
                 textAnchor="middle"
-                className={p.tipo === 'total' ? 'fill-tinta' : 'fill-cinza'}
-                fontSize="11"
+                className={p.tipo === 'total' ? 'fill-texto' : 'fill-texto-sub'}
+                fontSize="12"
                 fontWeight={p.tipo === 'total' ? 700 : 500}
               >
                 {p.rotulo}
@@ -181,7 +181,7 @@ export function CicloWaterfall({
           )
         })}
 
-        <text x={PAD.left - 8} y={PAD.top - 12} textAnchor="end" className="fill-cinza font-mono" fontSize="9">
+        <text x={PAD.left - 8} y={PAD.top - 12} textAnchor="end" className="fill-texto-sub" fontSize="12">
           dias
         </text>
       </svg>

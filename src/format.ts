@@ -12,13 +12,13 @@ import {
 import type { AnnualIndicators } from './data'
 
 export function formatDias(v: number) {
-  return `${v.toFixed(1)} d`
+  return `${v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} d`
 }
 export function formatX(v: number) {
-  return `${v.toFixed(2)}x`
+  return `${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}x`
 }
 export function formatPct(v: number) {
-  return `${(v * 100).toFixed(1)}%`
+  return `${(v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
 }
 export function formatBi(v: number) {
   return `R$ ${(v / 1_000_000).toLocaleString('pt-BR', {

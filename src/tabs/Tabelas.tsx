@@ -1,7 +1,8 @@
 import { ArrowDownTrayIcon } from '@heroicons/react/24/outline'
 import { empresas, todosAnos, indicadorOpcional, comBaseCalculo, type Empresa, type BaseCalculo } from '../data'
 import { ROWS, type IndicatorRow } from '../format'
-import { Card, TituloSecao, InfoPopover, SeletorBaseCalculo } from '../components/ui'
+import { TituloSecao, InfoPopover, SeletorBaseCalculo } from '../components/ui'
+import { Info, Tabela } from '../components/padrao'
 
 interface Celula {
   row: IndicatorRow
@@ -51,44 +52,37 @@ function TabelaAno({ ano, base }: { ano: number; base: BaseCalculo }) {
   })
 
   return (
-    <Card className="overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-linha bg-papel px-6 py-5">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-cinza">Exercício</p>
-          <p className="tabular mt-0.5 font-mono text-3xl font-bold tracking-tight text-tinta">{ano}</p>
-        </div>
+    <section className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-titulo font-bold text-texto">
+          <span className="rotulo mr-3 align-middle">Exercício</span>
+          {ano}
+        </h3>
         <button
           type="button"
           onClick={() => downloadCsv(ano, linhas)}
-          className="flex items-center gap-2 rounded-md border border-linha px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-cinza transition-colors hover:border-petroleo hover:text-petroleo"
+          className="flex h-11 cursor-pointer items-center gap-2 rounded-controle border border-borda-forte bg-superficie px-4 text-apoio font-semibold text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
         >
-          <ArrowDownTrayIcon className="h-3.5 w-3.5" />
+          <ArrowDownTrayIcon className="h-4 w-4" />
           Baixar CSV
         </button>
       </div>
 
       {presentes.length < empresas.length && (
-        <p className="border-b border-linha bg-papel px-6 py-2 font-mono text-[11px] text-cinza">
-          Com dado neste exercício: {presentes.map((e) => e.nomeCurto).join(', ')}
-        </p>
+        <p className="text-apoio text-texto-sub">Com dado neste exercício: {presentes.map((e) => e.nomeCurto).join(', ')}</p>
       )}
 
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[1200px] border-collapse text-sm">
+      <Tabela>
+        <table className="tabela sm:min-w-[1100px]">
           <caption className="sr-only">Indicadores operacionais das três empresas no exercício de {ano}.</caption>
           <thead>
-            <tr className="border-b border-linha">
-              <th scope="col" className="w-40 px-6 py-3 text-left font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cinza">
-                Instituição
-              </th>
+            <tr>
+              <th scope="col">Instituição</th>
               {ROWS.map((row) => (
-                <th key={row.key} scope="col" className="w-28 whitespace-nowrap px-4 py-3 text-right">
-                  <span className="flex items-center justify-end gap-1 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-cinza">
+                <th key={row.key} scope="col" className="num">
+                  <span className="inline-flex items-center justify-end gap-2 [&_button]:border-sobre-destaque-2 [&_button]:text-sobre-destaque">
                     {row.curto}
                     <InfoPopover titulo={row.label} formula={row.formula} explicacao={row.explicacao} />
-                  </span>
-                  <span className="mt-0.5 block text-right font-mono text-[10px] normal-case tracking-normal text-cinza/70">
-                    {row.unit}
                   </span>
                 </th>
               ))}
@@ -96,32 +90,28 @@ function TabelaAno({ ano, base }: { ano: number; base: BaseCalculo }) {
           </thead>
           <tbody>
             {linhas.map((l) => (
-              <tr key={l.empresa.id} className="relative border-b border-linha last:border-0 hover:bg-papel">
-                <th scope="row" className="relative whitespace-nowrap px-6 py-4 text-left font-normal">
-                  <span className="absolute inset-y-0 left-0 w-1" style={{ backgroundColor: l.empresa.cor }} aria-hidden="true" />
-                  <span className="font-semibold text-tinta">{l.empresa.nomeCurto}</span>
-                </th>
+              <tr key={l.empresa.id}>
+                <td className="whitespace-nowrap">
+                  <span className="mr-2 inline-block h-2 w-2 rounded-full align-middle" style={{ backgroundColor: l.empresa.cor }} aria-hidden="true" />
+                  {l.empresa.nomeCurto}
+                </td>
                 {l.celulas.map(({ row, valor }) => (
-                  <td key={row.key} className="whitespace-nowrap px-4 py-4 text-right">
-                    {valor === null ? (
-                      <span className="font-mono text-sm text-cinza">—</span>
-                    ) : (
-                      <span className="tabular font-mono text-sm font-semibold text-tinta">{row.format(valor)}</span>
-                    )}
+                  <td key={row.key} className="num" data-rotulo={row.label}>
+                    {valor === null ? '—' : row.format(valor)}
                   </td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-    </Card>
+      </Tabela>
+    </section>
   )
 }
 
 export function Tabelas({ base, setBase }: { base: BaseCalculo; setBase: (b: BaseCalculo) => void }) {
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <TituloSecao
           titulo="Indicadores por exercício"
@@ -130,11 +120,14 @@ export function Tabelas({ base, setBase }: { base: BaseCalculo; setBase: (b: Bas
         <SeletorBaseCalculo valor={base} onChange={setBase} />
       </div>
 
-      <p className="-mt-4 rounded-md border border-linha bg-carta px-4 py-3 text-xs leading-relaxed text-cinza">
-        <strong className="font-semibold text-tinta">Sobre a base de cálculo:</strong> "saldo final" usa o saldo de
-        estoques, contas a receber e fornecedores no fim do próprio exercício; "saldo médio" usa a média com o saldo
-        do exercício anterior, convenção mais comum para indicadores de prazo. No primeiro exercício de cada empresa
-        não há saldo anterior na base, então a tabela mantém o saldo final mesmo com "saldo médio" selecionado.
+      <p className="-mt-4 flex items-center gap-2 text-apoio font-semibold text-texto-sub">
+        Sobre a base de cálculo
+        <Info titulo="Sobre a base de cálculo">
+          "Saldo final" usa o saldo de estoques, contas a receber e fornecedores no fim do próprio exercício; "saldo
+          médio" usa a média com o saldo do exercício anterior, convenção mais comum para indicadores de prazo. No
+          primeiro exercício de cada empresa não há saldo anterior na base, então a tabela mantém o saldo final mesmo com
+          "saldo médio" selecionado.
+        </Info>
       </p>
 
       {todosAnos.map((ano) => (

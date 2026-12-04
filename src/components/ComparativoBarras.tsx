@@ -1,5 +1,6 @@
 import type { AnnualIndicators, Empresa } from '../data'
 import type { GrupoPainel, MetricaPainel } from '../painel'
+import { Info } from './padrao'
 import { Card, InfoPopover } from './ui'
 
 // Comparativo por barras horizontais, um bloco por métrica.
@@ -43,13 +44,13 @@ function Barra({
       : null
 
   return (
-    <div className="border-b border-linha py-4 last:border-0">
+    <div className="border-b border-borda py-4 last:border-0">
       <div className="mb-3 flex items-baseline justify-between gap-4">
-        <h4 className="flex items-center gap-1.5 text-[13px] font-bold leading-snug tracking-tight text-tinta">
+        <h4 className="flex items-center gap-2 text-apoio font-semibold leading-snug text-texto">
           {metrica.label}
           <InfoPopover titulo={metrica.label} formula={metrica.formula} explicacao={metrica.explicacao} />
         </h4>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-cinza">
+        <span className="shrink-0 text-apoio text-texto-sub">
           {metrica.semJulgamento ? 'sem direção normativa' : metrica.menorMelhor ? 'menor é melhor' : 'maior é melhor'}
         </span>
       </div>
@@ -62,22 +63,22 @@ function Barra({
 
           return (
             <div key={empresa.id} className="grid grid-cols-[64px_1fr_84px] items-center gap-3">
-              <span className="truncate text-[11px] text-cinza">{empresa.nomeCurto}</span>
+              <span className="truncate text-apoio text-texto-sub">{empresa.nomeCurto}</span>
 
               {v === null ? (
-                <div className="h-[15px] rounded-[3px] border border-dashed border-linha-forte" aria-hidden="true" />
+                <div className="h-4 rounded-marca border border-dashed border-borda-forte" aria-hidden="true" />
               ) : (
-                <div className="relative h-[15px] rounded-[3px] bg-papel">
+                <div className="relative h-4 rounded-marca bg-cinza-200">
                   {/* Marca do zero, só quando a escala cruza o zero */}
                   {zero > 0.5 && zero < 99.5 && (
                     <span
-                      className="absolute inset-y-0 w-px bg-linha-forte"
+                      className="absolute inset-y-0 w-px bg-texto-sub"
                       style={{ left: `${zero}%` }}
                       aria-hidden="true"
                     />
                   )}
                   <span
-                    className="absolute inset-y-0 rounded-[3px]"
+                    className="absolute inset-y-0 rounded-marca"
                     style={{ left: `${esquerda}%`, width: `${largura}%`, backgroundColor: empresa.cor }}
                     aria-hidden="true"
                   />
@@ -85,8 +86,8 @@ function Barra({
               )}
 
               <span
-                className={`tabular text-right font-mono text-xs ${
-                  v === null ? 'text-cinza' : ehMelhor ? 'font-semibold text-tinta' : 'text-cinza'
+                className={` text-right  text-apoio ${
+                  v === null ? 'text-texto-sub' : ehMelhor ? 'font-semibold text-texto' : 'text-texto-sub'
                 }`}
               >
                 {v === null ? 'sem dado' : metrica.format(v)}
@@ -98,7 +99,7 @@ function Barra({
 
       {/* A nota só aparece quando alguma empresa de fato ficou sem dado. */}
       {metrica.faltaDado && presentes.length < valores.length && (
-        <p className="mt-2.5 pl-[76px] font-mono text-[10px] leading-relaxed text-cinza">{metrica.faltaDado}</p>
+        <p className="mt-2.5 pl-[76px] text-apoio leading-relaxed text-texto-sub">{metrica.faltaDado}</p>
       )}
     </div>
   )
@@ -114,13 +115,15 @@ export function ComparativoBarras({
   ano: number
 }) {
   return (
-    <Card className="p-5 sm:p-6">
-      <h3 className="text-sm font-bold tracking-tight text-tinta">{grupo.titulo}</h3>
-      <p className="mt-1 text-xs leading-relaxed text-cinza">{grupo.descricao}</p>
-      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-cinza">
-        Exercício de {ano} · barra proporcional ao valor
-      </p>
-      <div className="mt-4 border-t border-linha">
+    <Card className="p-6">
+      <h3 className="flex items-center gap-2 text-corpo font-semibold text-texto">
+        {grupo.titulo}
+        <Info titulo="Como ler">
+          {grupo.descricao} Barra proporcional ao valor.
+        </Info>
+      </h3>
+      <p className="mt-1 text-apoio text-texto-sub">Exercício de {ano}</p>
+      <div className="mt-4 border-t border-borda">
         {grupo.metricas.map((m) => (
           <Barra key={m.key} metrica={m} participantes={participantes} />
         ))}

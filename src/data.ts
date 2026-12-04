@@ -269,8 +269,8 @@ export const brf: Empresa = {
   nome: 'BRF S.A.',
   nomeCurto: 'BRF',
   subtitulo: 'B3: BRFS3 — companhia aberta',
-  cor: '#008DA0', // passo de dado da família verde petróleo
-  corSuave: '#E2F0F2',
+  cor: 'var(--serie-2)', // degrau da primária (purple-400)
+  corSuave: 'var(--primaria-suave)',
   bruto: brfBruto,
   indicadores: brfBruto.map((d, idx) => computarIndicadores(d, idx > 0 ? brfBruto[idx - 1] : null)),
 }
@@ -280,8 +280,8 @@ export const copacol: Empresa = {
   nome: 'Copacol Cooperativa Agroindustrial',
   nomeCurto: 'Copacol',
   subtitulo: 'Cooperativa agroindustrial — Cafelândia (PR)',
-  cor: '#D45A1E', // passo de dado da família laranja queimado
-  corSuave: '#FBEADF',
+  cor: 'var(--serie-3)', // degrau da primária (purple-600)
+  corSuave: 'var(--primaria-suave)',
   bruto: copacolBruto,
   indicadores: copacolBruto.map((d, idx) => computarIndicadores(d, idx > 0 ? copacolBruto[idx - 1] : null)),
 }
@@ -291,8 +291,8 @@ export const cvale: Empresa = {
   nome: 'C.Vale Cooperativa Agroindustrial',
   nomeCurto: 'C.Vale',
   subtitulo: 'Cooperativa agroindustrial — Palotina (PR)',
-  cor: '#7A4FA3', // violeta — terceiro passo validado da paleta
-  corSuave: '#EDE6F3',
+  cor: 'var(--serie-4)', // degrau da primária (purple-800)
+  corSuave: 'var(--primaria-suave)',
   bruto: cvaleBruto,
   indicadores: cvaleBruto.map((d, idx) => computarIndicadores(d, idx > 0 ? cvaleBruto[idx - 1] : null)),
 }

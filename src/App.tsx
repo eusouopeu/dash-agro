@@ -49,10 +49,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-papel">
+    <div className="min-h-screen bg-fundo">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-tinta focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-papel"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-controle focus:bg-selo focus:px-4 focus:py-2 focus:text-apoio focus:font-semibold focus:text-sobre-destaque"
       >
         Pular para o conteúdo
       </a>
@@ -60,17 +60,17 @@ export default function App() {
       {/* ---------------------------------------------------------------- */}
       {/* Navegação lateral — desktop                                       */}
       {/* ---------------------------------------------------------------- */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col bg-petroleo lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-borda bg-barra lg:flex">
         <div className="px-6 pb-7 pt-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/55">Análise setorial</p>
-          <p className="mt-2 text-lg font-extrabold leading-tight tracking-tight text-white">
+          <p className="rotulo">Análise setorial</p>
+          <p className="mt-2 text-subtitulo font-bold leading-tight text-texto">
             BRF
-            <span className="mx-1 font-normal text-white/45">·</span>
+            <span className="mx-1 font-normal text-texto-sub">·</span>
             Copacol
-            <span className="mx-1 font-normal text-white/45">·</span>
+            <span className="mx-1 font-normal text-texto-sub">·</span>
             C.Vale
           </p>
-          <p className="mt-1 font-mono text-[11px] text-white/55">Proteína e grãos · 2021–2025</p>
+          <p className="mt-1 text-apoio text-texto-sub">Proteína e grãos · 2021–2025</p>
         </div>
 
         <nav aria-label="Seções do painel" className="flex-1 px-3">
@@ -83,10 +83,10 @@ export default function App() {
                     type="button"
                     onClick={() => irPara(a.id)}
                     aria-current={ativa ? 'page' : undefined}
-                    className={`flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors ${
+                    className={`flex w-full cursor-pointer items-center gap-3 rounded-controle border px-3 py-2 text-left text-apoio transition-colors ${
                       ativa
-                        ? 'bg-white font-semibold text-petroleo'
-                        : 'font-medium text-white/75 hover:bg-white/10 hover:text-white'
+                        ? 'border-borda-forte bg-superficie font-semibold text-texto'
+                        : 'border-transparent font-medium text-texto-sub hover:bg-fundo hover:text-texto'
                     }`}
                   >
                     <a.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
@@ -98,26 +98,26 @@ export default function App() {
           </ul>
         </nav>
 
-        <div className="border-t border-white/15 px-6 py-5">
-          <p className="text-[11px] leading-relaxed text-white/55">
+        <div className="border-t border-borda px-6 py-5">
+          <p className="text-apoio text-texto-sub">
             Projeto pessoal de análise de dados públicos
           </p>
-          <p className="mt-1 text-[11px] font-semibold text-white/80">Pedro Caio Feitosa Teles</p>
+          <p className="mt-1 text-apoio font-semibold text-texto">Pedro Caio Feitosa Teles</p>
         </div>
       </aside>
 
       {/* ---------------------------------------------------------------- */}
       {/* Conteúdo                                                          */}
       {/* ---------------------------------------------------------------- */}
-      <div className="lg:pl-60">
+      <div className="lg:pl-64">
         <main id="conteudo" className="mx-auto max-w-6xl px-5 pb-28 pt-8 sm:px-8 sm:pt-12 lg:pb-20">
           {aba === 'panorama' && <Panorama ano={ano} setAno={setAno} base={base} setBase={setBase} />}
           {aba === 'indicadores' && <Tabelas base={base} setBase={setBase} />}
           {aba === 'fontes' && <Fontes />}
           {aba === 'metodologia' && <Metodologia />}
 
-          <footer className="mt-16 border-t border-linha pt-6 lg:hidden">
-            <p className="text-[11px] leading-relaxed text-cinza">
+          <footer className="mt-16 border-t border-borda-card pt-6 lg:hidden">
+            <p className="text-apoio leading-relaxed text-texto-sub">
               Projeto pessoal de análise de dados públicos — Pedro Caio Feitosa Teles
             </p>
           </footer>
@@ -129,7 +129,7 @@ export default function App() {
       {/* ---------------------------------------------------------------- */}
       <nav
         aria-label="Seções do painel"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-petroleo pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-borda bg-barra pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <ul className="flex">
           {ABAS.map((a) => {
@@ -145,8 +145,8 @@ export default function App() {
                   className="relative flex h-16 w-full items-center justify-center"
                 >
                   <span
-                    className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors ${
-                      ativa ? 'bg-white text-petroleo' : 'text-white/70'
+                    className={`flex h-10 w-10 items-center justify-center rounded-controle transition-colors ${
+                      ativa ? 'bg-primaria-suave text-primaria' : 'text-texto-sub'
                     }`}
                   >
                     <a.icon className="h-[22px] w-[22px]" aria-hidden="true" />
