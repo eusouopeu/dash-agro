@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* Padrão visual do site do Interlúdio (~/Codigos/_shared/design-standards.md, "Componentes de painel").
-   Todo tamanho e toda cor saem daqui, com nome pelo papel. Tema claro por padrão; escuro pelo sistema
-   (prefers-color-scheme) ou por data-tema="escuro". As classes do Tailwind usam os nomes do @theme. */
+   Todo tamanho e toda cor saem daqui, com nome pelo papel. Tema claro sempre por padrão (não segue o
+   sistema); escuro só pelo botão de tema, que grava data-tema="escuro". Escuro em cinzas neutros: roxo só em destaques. As classes do Tailwind usam os nomes do @theme. */
 :root,
 :root[data-tema="claro"] {
   /* Escala purple do Tailwind (a primária é a 700). */
@@ -73,29 +73,17 @@
   --sombra-camada: 0 8px 24px rgb(17 24 39 / 0.14);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) {
-    --fundo: #0d0915; --barra: #110c1a; --superficie: #1c1429; --suave: #170f24;
-    --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
-    --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
-    --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900); --barra-celula: var(--purple-700);
-    --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #110c1a;
-    --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
-    --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
-    --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
-  }
-}
 :root[data-tema="escuro"] {
-  --fundo: #0d0915; --barra: #110c1a; --superficie: #1c1429; --suave: #170f24;
-  --texto: #f3f4f6; --texto-2: #e4e0ea; --texto-sub: #a59db3;
-  --borda: #2a2238; --borda-forte: #3b3150; --borda-card: var(--borda);
+  --fundo: #030712; --barra: #111827; --superficie: #111827; --suave: #1f2937;
+  --texto: #f9fafb; --texto-2: #e5e7eb; --texto-sub: #9ca3af;
+  --borda: #1f2937; --borda-forte: #374151; --borda-card: var(--borda-forte);
   --primaria: var(--purple-400); --primaria-forte: var(--purple-300); --primaria-suave: var(--purple-950); --selo-suave: var(--purple-900); --barra-celula: var(--purple-700);
-  --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #110c1a;
+  --primaria-linha: var(--purple-800); --cabecalho-tabela: var(--selo); --sobre-primaria: #111827;
   --serie-1: var(--purple-950); --serie-2: var(--purple-800); --serie-3: var(--purple-500); --serie-4: var(--purple-300);
   --ok: #4fae7c; --ok-suave: #163524; --alerta: #f59e0b; --alerta-suave: #3a2a0d; --erro: #e2776a; --erro-suave: #3a211d; --foco: #60a5fa;
   --sombra-camada: 0 8px 24px rgb(0 0 0 / 0.5);
 }
-:root { color-scheme: light dark; }
+:root { color-scheme: light; }
 :root[data-tema="claro"] { color-scheme: light; }
 :root[data-tema="escuro"] { color-scheme: dark; }
 
@@ -107,8 +95,7 @@
   --dur-micro: 180ms;
   --dur-camada: 280ms;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) { --cinza-200: #2a2238; } }
-:root[data-tema="escuro"] { --cinza-200: #2a2238; }
+:root[data-tema="escuro"] { --cinza-200: #1f2937; }
 @media (min-width: 640px) {
   :root { --tamanho-titulo-pagina: 2.25rem; --tamanho-numero-destaque: 3.5rem; }
 }
