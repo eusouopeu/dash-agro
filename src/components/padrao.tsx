@@ -236,10 +236,10 @@ export function Sanfona({ titulo, subtitulo, children, aberto = false, contagem,
    legenda acima e centralizada. */
 export const GRAFICO = {
   grade: 'var(--cinza-200)',
-  eixo: { fontSize: 12, fill: 'var(--texto-sub)', fontFamily: 'IBM Plex Mono, ui-monospace, monospace' },
+  eixo: { fontSize: 14, fill: 'var(--texto-2)', fontFamily: 'IBM Plex Mono, ui-monospace, monospace' },
   series: ['var(--categoria-1)', 'var(--categoria-2)', 'var(--categoria-3)', 'var(--serie-2)'],
   primaria: 'var(--primaria)',
-  legenda: { verticalAlign: 'top', align: 'center', iconType: 'circle', iconSize: 8, wrapperStyle: { fontSize: 14, paddingBottom: 8, color: 'var(--texto-sub)' } },
+  legenda: { verticalAlign: 'top', align: 'center', iconType: 'circle', iconSize: 8, wrapperStyle: { fontSize: 14, paddingBottom: 8, color: 'var(--texto-2)' } },
 } as const
 
 /* Legenda própria, para gráficos que não usam a do Recharts: acima do gráfico e centralizada na linha. */

@@ -112,7 +112,7 @@ export function CicloWaterfall({
         {ticks.map((t) => (
           <g key={t}>
             <line x1={PAD.left} y1={escala(t)} x2={W - PAD.right} y2={escala(t)} stroke="var(--cinza-200)" strokeWidth="1" />
-            <text x={PAD.left - 8} y={escala(t) + 3.5} textAnchor="end" className="fill-texto-sub" fontSize="12">
+            <text x={PAD.left - 8} y={escala(t) + 3.5} textAnchor="end" className="fill-texto-sub" fontSize="14">
               {t}
             </text>
           </g>
@@ -163,7 +163,7 @@ export function CicloWaterfall({
                 strokeWidth={p.tipo === 'subtrai' ? 1.25 : 0}
               />
 
-              <text x={cx} y={yRotulo} textAnchor="middle" className="fill-texto" fontSize="12" fontWeight="600">
+              <text x={cx} y={yRotulo} textAnchor="middle" className="fill-texto" fontSize="14" fontWeight="600">
                 {fmt(p.valor)}
               </text>
 
@@ -172,7 +172,7 @@ export function CicloWaterfall({
                 y={H - PAD.bottom + 17}
                 textAnchor="middle"
                 className={p.tipo === 'total' ? 'fill-texto' : 'fill-texto-sub'}
-                fontSize="12"
+                fontSize="14"
                 fontWeight={p.tipo === 'total' ? 700 : 500}
               >
                 {p.rotulo}
@@ -181,7 +181,7 @@ export function CicloWaterfall({
           )
         })}
 
-        <text x={PAD.left - 8} y={PAD.top - 12} textAnchor="end" className="fill-texto-sub" fontSize="12">
+        <text x={PAD.left - 8} y={PAD.top - 12} textAnchor="end" className="fill-texto-sub" fontSize="14">
           dias
         </text>
       </svg>
