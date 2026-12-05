@@ -93,7 +93,7 @@ export function Info({ children, titulo = 'Saiba mais', className = '' }: { chil
         aria-expanded={aberto}
         aria-controls={id}
         onClick={() => setAberto((v) => !v)}
-        className="toque inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-borda-forte text-apoio font-bold normal-case tracking-normal text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
+        className="toque inline-flex h-4 w-4 cursor-pointer items-center justify-center rounded-full border border-borda-forte text-micro leading-none font-bold normal-case tracking-normal text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
       >
         i
       </button>

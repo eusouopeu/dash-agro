@@ -54,10 +54,7 @@ function TabelaAno({ ano, base }: { ano: number; base: BaseCalculo }) {
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-titulo font-bold text-texto">
-          <span className="rotulo mr-3 align-middle">Exercício</span>
-          {ano}
-        </h3>
+        <h3 className="rotulo">Exercício {ano}</h3>
         <button
           type="button"
           onClick={() => downloadCsv(ano, linhas)}

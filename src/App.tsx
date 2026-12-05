@@ -64,7 +64,7 @@ export default function App() {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-borda bg-barra lg:flex">
         <div className="flex items-start justify-between gap-2 px-6 pb-7 pt-8">
           <div>
-          <p className="rotulo">Análise setorial</p>
+          <p className="rotulo rotulo-barra">Análise setorial</p>
           <p className="mt-2 text-subtitulo font-bold leading-tight text-texto">
             BRF
             <span className="mx-1 font-normal text-texto-sub">·</span>
