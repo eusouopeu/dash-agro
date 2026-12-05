@@ -44,7 +44,7 @@ export function Pilulas<T extends string | number>({
   rotulo: string
 }) {
   return (
-    <div role="group" aria-label={rotulo} className="inline-flex flex-wrap items-center gap-1 rounded-full bg-fundo p-1">
+    <div role="group" aria-label={rotulo} className="inline-flex flex-wrap items-center gap-0.5 rounded-full bg-fundo p-0.5">
       {opcoes.map((o) => {
         const ativa = o.valor === valor
         return (
@@ -54,7 +54,7 @@ export function Pilulas<T extends string | number>({
             aria-pressed={ativa}
             title={o.titulo}
             onClick={() => aoMudar(o.valor)}
-            className={`cursor-pointer rounded-full border px-3 py-1 text-apoio transition-colors ${
+            className={`toque inline-flex min-h-controle-pequeno cursor-pointer items-center rounded-full border px-controle-x text-apoio transition-colors ${
               ativa ? 'border-borda-forte bg-superficie font-semibold text-texto' : 'border-transparent text-texto-sub hover:text-texto'
             }`}
           >
@@ -93,7 +93,7 @@ export function Info({ children, titulo = 'Saiba mais', className = '' }: { chil
         aria-expanded={aberto}
         aria-controls={id}
         onClick={() => setAberto((v) => !v)}
-        className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-borda-forte text-apoio font-bold normal-case tracking-normal text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
+        className="toque inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-borda-forte text-apoio font-bold normal-case tracking-normal text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
       >
         i
       </button>

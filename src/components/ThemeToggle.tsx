@@ -38,7 +38,7 @@ export function ThemeToggle({ variante = 'icone' }: { variante?: 'icone' | 'barr
   const classe =
     variante === 'barra'
       ? 'flex flex-1 cursor-pointer items-center justify-center py-3 text-texto-sub'
-      : 'flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria'
+      : 'toque flex h-controle w-controle shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria'
 
   return (
     <button type="button" onClick={alternar} aria-label={rotulo} title={rotulo} style={{ transform: 'none' }} className={classe}>

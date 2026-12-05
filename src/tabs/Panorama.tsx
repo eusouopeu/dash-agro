@@ -147,7 +147,7 @@ export function Panorama({
               <select
                 value={ano}
                 onChange={(e) => setAno(Number(e.target.value))}
-                className="h-11 cursor-pointer rounded-controle border border-borda-forte bg-superficie px-3 text-apoio font-semibold text-texto hover:border-primaria"
+                className="h-controle cursor-pointer rounded-controle border border-borda-forte bg-superficie px-controle-x text-campo font-semibold text-texto hover:border-primaria"
               >
                 {anosComuns.map((a) => (
                   <option key={a} value={a}>

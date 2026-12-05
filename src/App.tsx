@@ -87,10 +87,10 @@ export default function App() {
                     type="button"
                     onClick={() => irPara(a.id)}
                     aria-current={ativa ? 'page' : undefined}
-                    className={`flex w-full cursor-pointer items-center gap-3 rounded-controle border px-3 py-2 text-left text-apoio transition-colors ${
+                    className={`flex min-h-controle w-full cursor-pointer items-center gap-3 rounded-controle border px-controle-x py-1 text-left text-apoio transition-colors ${
                       ativa
-                        ? 'border-borda-forte bg-superficie font-semibold text-texto'
-                        : 'border-transparent font-medium text-texto-sub hover:bg-fundo hover:text-texto'
+                        ? "relative border-transparent bg-aba-ativa font-semibold text-primaria-forte before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-full before:bg-primaria before:content-['']"
+                        : 'border-transparent font-medium text-texto-2 hover:bg-borda/60 hover:text-texto'
                     }`}
                   >
                     <a.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />

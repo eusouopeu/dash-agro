@@ -61,7 +61,7 @@ function TabelaAno({ ano, base }: { ano: number; base: BaseCalculo }) {
         <button
           type="button"
           onClick={() => downloadCsv(ano, linhas)}
-          className="flex h-11 cursor-pointer items-center gap-2 rounded-controle border border-borda-forte bg-superficie px-4 text-apoio font-semibold text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
+          className="toque flex h-controle cursor-pointer items-center gap-2 rounded-controle border border-borda-forte bg-superficie px-controle-x text-apoio font-semibold text-texto-sub transition-colors hover:border-primaria hover:text-primaria"
         >
           <ArrowDownTrayIcon className="h-4 w-4" />
           Baixar CSV
