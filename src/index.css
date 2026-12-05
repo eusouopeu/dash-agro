@@ -402,7 +402,7 @@ h1, .text-titulo, .text-titulo-pagina { font-weight: 700; }
    desktop, 13 no celular), célula 400, primeira coluna 500, linha de grupo 600, total 700. */
 .tabela th { font-family: var(--font-sans); font-size: var(--tam-apoio); font-weight: 700; letter-spacing: 0; text-transform: none; }
 .tabela td { font-family: var(--font-mono); font-size: var(--tam-apoio); }
-@media (min-width: 640px) { .tabela td { font-size: var(--tam-micro); } }
+@media (min-width: 640px) { .tabela td, .tabela th { font-size: var(--tam-micro); } } /* cabeçalho no tamanho das células (5/12/2026) */
 .tabela tr.grupo td { font-weight: 600; }
 .tabela tr.total > * { font-weight: 700; }
 /* Desktop: rótulo mono em caixa alta menor e menos espaçado (12px, 700, 0,04em). */

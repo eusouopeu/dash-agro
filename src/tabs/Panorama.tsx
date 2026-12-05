@@ -219,8 +219,9 @@ export function Panorama({
           descricao="Quatro blocos temáticos. Indicadores que dependem de dados operacionais fora das demonstrações financeiras aparecem marcados como sem dado."
         />
         <div className="grid gap-6 xl:grid-cols-2">
-          {grupos.map((grupo) => (
-            <ComparativoBarras key={grupo.id} grupo={grupo} participantes={participantes} ano={ano} />
+          {/* Textura: um cartão por linha da grade, alternando lado e variação. */}
+          {grupos.map((grupo, i) => (
+            <ComparativoBarras key={grupo.id} grupo={grupo} participantes={participantes} ano={ano} textura={i === 0 ? 'pontos-b' : i === 3 ? 'pontos-c' : undefined} />
           ))}
         </div>
       </section>

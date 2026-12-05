@@ -275,9 +275,9 @@ export function Balao({ titulo, linhas }: { titulo?: ReactNode; linhas: { nome: 
 }
 
 /* Cartão de gráfico: título em semibold, a conclusão como subtítulo e a explicação atrás do "i". */
-export function CartaoGrafico({ titulo, conclusao, explicacao, rotulo, acao, children, className = '' }: { titulo: ReactNode; conclusao?: ReactNode; explicacao?: ReactNode; rotulo?: ReactNode; acao?: ReactNode; children: ReactNode; className?: string }) {
+export function CartaoGrafico({ titulo, conclusao, explicacao, rotulo, acao, children, className = '', textura }: { titulo: ReactNode; conclusao?: ReactNode; explicacao?: ReactNode; rotulo?: ReactNode; acao?: ReactNode; children: ReactNode; className?: string; textura?: Textura }) {
   return (
-    <Cartao className={`p-6 ${className}`}>
+    <Cartao textura={textura} className={`p-6 ${className}`}>
       {rotulo && <p className="rotulo mb-2">{rotulo}</p>}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">

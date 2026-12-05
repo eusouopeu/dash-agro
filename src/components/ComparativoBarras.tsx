@@ -1,6 +1,6 @@
 import type { AnnualIndicators, Empresa } from '../data'
 import type { GrupoPainel, MetricaPainel } from '../painel'
-import { Info } from './padrao'
+import { Info, type Textura } from './padrao'
 import { Card, InfoPopover } from './ui'
 
 // Comparativo por barras horizontais, um bloco por métrica.
@@ -109,13 +109,15 @@ export function ComparativoBarras({
   grupo,
   participantes,
   ano,
+  textura,
 }: {
   grupo: GrupoPainel
   participantes: Participante[]
   ano: number
+  textura?: Textura
 }) {
   return (
-    <Card className="p-6">
+    <Card className="p-6" textura={textura}>
       <h3 className="flex items-center gap-2 text-corpo font-semibold text-texto">
         {grupo.titulo}
         <Info titulo="Como ler">

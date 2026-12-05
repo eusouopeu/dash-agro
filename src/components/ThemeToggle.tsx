@@ -14,8 +14,8 @@ function temaSalvo(): Tema {
   }
 }
 
-/* Botão-ícone de tema. "barra" é a versão da navegação inferior do celular. */
-export function ThemeToggle({ variante = 'icone' }: { variante?: 'icone' | 'barra' }) {
+/* Botão-ícone de tema: redondo, com fundo e borda, fixo no canto superior direito (ver Layout). */
+export function ThemeToggle() {
   const [tema, setTema] = useState<Tema>(temaSalvo)
 
   useEffect(() => {
@@ -36,9 +36,7 @@ export function ThemeToggle({ variante = 'icone' }: { variante?: 'icone' | 'barr
   const rotulo = escuro ? 'Mudar para tema claro' : 'Mudar para tema escuro'
   const Icone = escuro ? SunIcon : MoonIcon
   const classe =
-    variante === 'barra'
-      ? 'flex flex-1 cursor-pointer items-center justify-center py-3 text-texto-sub'
-      : 'toque flex h-controle w-controle shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-sub transition-colors hover:bg-primaria-suave hover:text-primaria'
+    'toque flex h-controle w-controle shrink-0 cursor-pointer items-center justify-center rounded-full border border-borda-forte bg-superficie text-texto-2 shadow-camada transition-colors hover:border-primaria hover:bg-primaria-suave hover:text-primaria'
 
   return (
     <button type="button" onClick={alternar} aria-label={rotulo} title={rotulo} style={{ transform: 'none' }} className={classe}>
