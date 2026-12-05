@@ -102,7 +102,7 @@ export function Info({ children, titulo = 'Saiba mais', className = '' }: { chil
           id={id}
           role="dialog"
           aria-label={titulo}
-          className="absolute left-1/2 top-full z-50 mt-2 block w-72 max-w-[80vw] -translate-x-1/2 rounded-controle border border-borda-card bg-superficie p-4 text-left text-apoio font-normal normal-case leading-normal tracking-normal text-texto-2 shadow-camada"
+          className="absolute left-1/2 top-full z-50 mt-2 block w-72 max-w-[80vw] -translate-x-1/2 rounded-controle border border-borda-card bg-superficie p-4 text-left text-micro font-normal normal-case leading-normal tracking-normal text-texto-2 shadow-camada"
         >
           {children}
         </span>
@@ -259,8 +259,8 @@ export function Legenda({ itens }: { itens: { nome: ReactNode; cor: string }[] }
 /* Balão de gráfico: camada real, então leva sombra. */
 export function Balao({ titulo, linhas }: { titulo?: ReactNode; linhas: { nome: ReactNode; valor: ReactNode; cor?: string }[] }) {
   return (
-    <div className="rounded-controle border border-borda-card bg-superficie px-3 py-2 text-apoio shadow-camada">
-      {titulo != null && <p className="mb-1 font-semibold text-texto">{titulo}</p>}
+    <div className="rounded-controle border border-borda-card bg-superficie px-3 py-2 text-micro shadow-camada">
+      {titulo != null && <p className="mb-1 text-apoio font-semibold text-texto">{titulo}</p>}
       <ul className="space-y-1">
         {linhas.map((l, i) => (
           <li key={i} className="flex items-center gap-2">
